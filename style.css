@@ -1,0 +1,64 @@
+/* ===== Colours: change the theme here ===== */
+:root { --bg:#f3f7f2; --card:#fff; --ink:#17261c; --green:#1f6b42; --gold:#e9b33a; --line:#cbd8ca; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.45 "Noto Sans", Arial, sans-serif; }
+main { max-width:64rem; margin:auto; padding:1rem; }
+h1 { border-bottom:.35rem solid var(--gold); }
+
+/* ===== Buttons and inputs ===== */
+button, input, select { font:inherit; color:inherit; background:var(--card); border:2px solid var(--line); border-radius:.5rem; padding:.6rem; min-height:3rem; }
+button { cursor:pointer; font-weight:700; }
+.go { background:var(--green); border-color:var(--green); color:#fff; margin:.8rem .4rem 0 0; }
+
+/* ===== Home: animal cards ===== */
+.animal-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(14rem, 1fr)); gap:1rem; }
+.animal-card { display:flex; flex-direction:column; gap:.6rem; padding:.7rem; border-radius:1rem; transition:.2s; }
+.animal-card:hover, .stage-card:hover, .ing-card:hover { transform:translateY(-4px); box-shadow:0 8px 18px #0002; border-color:var(--green); }
+.animal-name { font-size:1.35rem; }
+
+/* ===== Image placeholders (your <img> tags get the same size) ===== */
+.img-slot, .animal-card img, .ing-card img { display:flex; align-items:center; justify-content:center; width:100%; aspect-ratio:4/3; object-fit:cover; border:2px dashed var(--line); border-radius:.6rem; color:#6b7d70; font-size:.85rem; text-align:center; }
+
+/* ===== Stage cards and quantity ===== */
+.grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(13rem, 1fr)); gap:.7rem; }
+.stage-card { min-height:5rem; transition:.2s; }
+.qty { display:flex; gap:.5rem; } .qty input { flex:1; min-width:0; max-width:16rem; }
+
+/* ===== Ingredient cards: image left, name and toggle right ===== */
+.ing-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(19rem, 1fr)); gap:.8rem; margin-top:.8rem; }
+.ing-card { display:grid; grid-template-columns:45% 1fr; gap:.8rem; align-items:center; padding:.6rem; background:var(--card); border:2px solid var(--line); border-radius:.8rem; cursor:pointer; transition:.2s; }
+.ing-card input { width:1.4rem; height:1.4rem; min-height:0; vertical-align:middle; }
+.ing-card:has(input:checked) { border-color:var(--green); background:#e3f2e6; }
+
+/* ===== Tables and results ===== */
+.scroll { overflow-x:auto; }
+table { border-collapse:collapse; width:100%; background:var(--card); }
+td, th { border:1px solid var(--line); padding:.45rem; text-align:left; }
+td input { width:6.5rem; }
+.box { padding:.7rem; border-radius:.5rem; margin:.6rem 0; }
+.ok { background:#cfe8d6; } .mid { background:#fbe7b5; } .bad { background:#f6c9c4; }
+canvas { max-height:22rem; }
+
+@media (max-width:420px) { .ing-grid { grid-template-columns:1fr; } }
+
+/* ===== Download cards on the result screen ===== */
+.save-panel { margin-top:1.5rem; padding:1rem; background:var(--card); border:2px solid var(--line); border-radius:1rem; }
+.save-panel h3 { margin-top:0; }
+.save-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(15rem, 1fr)); gap:.8rem; }
+.save-card { display:flex; align-items:center; gap:.8rem; text-align:left; padding:1rem; border-radius:.8rem; transition:.2s; }
+.save-card:hover { transform:translateY(-3px); border-color:var(--green); box-shadow:0 8px 18px #0002; }
+.save-card .icon { font-size:2.2rem; }
+.save-card small { display:block; font-weight:400; font-size:.85rem; color:#526358; }
+
+/* ===== Bottom navigation: Back on the left, main action on the right ===== */
+.nav { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.8rem; margin-top:1.2rem; padding-top:1rem; border-top:2px solid var(--line); }
+.nav .go { margin:0; }
+.nav-back { color:var(--green); border-color:var(--green); }
+
+/* ===== Header and language switcher (top right) ===== */
+header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:.6rem; border-bottom:.35rem solid var(--gold); }
+header h1 { border:0; margin:.4rem 0; }
+#languages { display:flex; flex-wrap:wrap; align-items:center; gap:.35rem; margin:0 0 .5rem auto; }
+#languages button { min-height:2.4rem; padding:.25rem .7rem; font-size:.95rem; }
+#languages button.active { background:var(--green); border-color:var(--green); color:#fff; }
