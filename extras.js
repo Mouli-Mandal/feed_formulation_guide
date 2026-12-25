@@ -97,6 +97,7 @@ function botShow(speak, scroll=true) {
   document.body.classList.toggle('bot-open', !box.hidden);
   if (box.hidden) return;
   const now = botNow();
+  if (speak && typeof goPage == 'function' && $('#root')) goPage(now.look=='#guide' ? 3 : +now.look.slice(2)-1);
   const target = seen(now.look);
   if (target) { const el = target.matches('.animal-card,.stage-card') ? target.parentElement : target;
     el.classList.add('bot-look'); if (scroll) el.scrollIntoView({behavior:'smooth', block:'start'}); }

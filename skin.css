@@ -87,3 +87,15 @@ body.bot-open { padding-bottom:12rem; }
 .pickmix.sel { border-color:var(--green); background:#d8efe0; }
 .pickmix [data-mix] { display:flex; flex-direction:column; align-items:center; gap:.3rem; background:none; border:0; width:100%; }
 .pickmix span { font-size:3.5rem; } .pickmix b { font-size:1.3rem; } .pickmix strong { font-size:1.6rem; color:var(--green); }
+
+/* Phones */
+@media (max-width:600px) {
+  body { font-size:16px; }
+  main { padding:.6rem .6rem 5rem; }
+  h1 { font-size:1.6rem; } h2 { font-size:1.2rem; }
+  .animal-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:.6rem; }
+  .animal-card { padding:.4rem; min-width:0; }
+  .animal-name { font-size:1.05rem; }
+  .price-grid { grid-template-columns:minmax(0,1fr); }
+  #bot { right:.5rem; bottom:.5rem; font-size:1rem; padding:.5rem .8rem; }
+}

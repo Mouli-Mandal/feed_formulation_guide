@@ -9,7 +9,16 @@ const LIST = [['Pig','Grower (25–60 kg)','Pig Grower','25–60 kg'], ['Poultry
  ['Poultry','Layer (19–45 weeks)','Layer Phase I','19–45 weeks'], ['Poultry','Layer, late lay (>45 weeks)','Layer Phase II','45+ weeks'],
  ['Goat','Kid Starter (0.5–3 months)','Goat Kid','0.5–3 months'],
  ['Goat','Goat Grower (3–12 months)','Goat Grower','3–12 months'], ['Goat','Lactating or pregnant doe','Mother Goat','Milking or pregnant']];
-let pickNo = 0, step = 0, on = new Set();
+let pickNo = 0, step = 0, page = 0, on = new Set();
+const PHONE = matchMedia('(max-width:600px)');
+// Phones show one step at a time
+function goPage(n) {
+  page = Math.max(0, Math.min(3, n)); document.body.dataset.page = page + 1;
+  $$('[data-go]').forEach((b,i) => b.classList.toggle('sel', i==page));
+  const s = $('.strip'), on1 = $$('[data-go]')[page]; if (s && on1) s.scrollLeft = on1.offsetLeft - s.firstElementChild.offsetLeft;
+  if ($('#pager')) { $('#pg-back').disabled = !page; $('#pg-next').disabled = page==3; $('#pg-no').textContent = (page+1)+' / 4'; }
+}
+function turn(n) { botStep = Math.max(0, Math.min(3, n)); goPage(n); scrollTo(0,0); if (!$('#botbox').hidden) botShow(true, false); }
 S.margin = false;
 const foods = () => ingredientsFor(S.an, S.st).filter(g => g.max > 0);
 function choose(i) {
@@ -56,10 +65,13 @@ function render() {
       ${bars(d.report.map(r => ({...r, ok:r.cls=='ok'})))}<div id="pie"></div>
       <button class="main" id="pdf">📄 ${T('Mixing sheet')}</button>` : `<p class="warn">⚠️ ${T('Choose more foods.')}</p>`}</section>
     <section class="card" id="s4">${head(4,'Mixing guide')}<div id="guide"></div></section>
-  </div></div>`;
+  </div></div>
+  <nav id="pager"><button type="button" id="pg-back">← ${T('Back')}</button><span id="pg-no"></span><button type="button" id="pg-next" class="sel">${T('Next')} →</button></nav>`;
   translatePage();
-  $$('[data-go]').forEach(b => b.onclick = () => $('#'+b.dataset.go).scrollIntoView({behavior:'smooth'}));
-  $$('[data-a]').forEach(b => b.onclick = () => { choose(+b.dataset.a); render(); });
+  $$('[data-go]').forEach((b,i) => b.onclick = () => PHONE.matches ? turn(i) : $('#'+b.dataset.go).scrollIntoView({behavior:'smooth'}));
+  $('#pg-back').onclick = () => turn(page-1); $('#pg-next').onclick = () => turn(page+1);
+  goPage(page);
+  $$('[data-a]').forEach(b => b.onclick = () => { choose(+b.dataset.a); if (PHONE.matches) page = 1; render(); if (PHONE.matches) scrollTo(0,0); });
   $$('[data-f]').forEach(b => b.onclick = () => { on.has(b.dataset.f) ? on.delete(b.dataset.f) : on.add(b.dataset.f); step = 0; render(); });
   $$('[data-p]').forEach(e => e.onchange = () => { S.price[e.dataset.p] = Math.max(0, +e.value); render(); });
   $$('[data-m]').forEach(b => b.onclick = () => { S.margin = !!+b.dataset.m; step = 0; render(); });
