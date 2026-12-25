@@ -353,7 +353,7 @@ function resultScreen() {
     <p><b>${rs(per)} ${T('per kg')}.</b> ${T('At example prices: {a} (minimum) to {b} (maximum). Processing and transport are extra.', {a:rs(base), b:rs(base*1.2)})}</p>
     <label>${T('Ready-made feed price ₹/kg')} <input type="number" id="mk" value="${esc(S.market)}"></label><p id="sv"></p>
     <h3>${T('Nutrient check')}</h3>${table(['Nutrient','Required','Achieved','Status'].map(x => T(x)),
-      report.map(r => `<tr class="${r.cls}"><td>${r.name}<td>${r.need}<td>${r.got}<td>${esc(r.status)}`).join(''))}
+      report.map(r => `<tr class="${r.cls}"><td>${r.name}<td>${r.need}<td>${r.got}<td>${r.cls=='ok' ? '✓' : esc(r.status)}`).join(''))}
     <h3>${T('Ingredient mix')}</h3><canvas id="c1"></canvas><h3>${T('Cost of each item (₹)')}</h3><canvas id="c2"></canvas>
     <h3>${T('Nutrients (% of target)')}</h3><canvas id="c3"></canvas><div id="cw"><h3>${T('Cost per kg (₹)')}</h3><canvas id="c4"></canvas></div>
     <p>${T('Check targets with a vet or fisheries officer and try a small batch first.')}</p>

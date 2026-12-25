@@ -18,7 +18,7 @@ document.addEventListener('click', e => {
 /* Tap a picture to choose it (the tick box is hidden) */
 ingredientCard = (name, key, note) => `<label class="ing-card ${note?'off':''}">
   <input type="checkbox" data-key="${key}" ${S.pick[key]?'checked':''} ${note?'disabled':''}>
-  ${pic(name)}<b>${T(name)}</b>${note?`<small>${T(note)}</small>`:''}${ear(T(name))}</label>`;
+  ${pic(name)}<b>${T(name)}</b>${note?`<small>🚫 ${T('Not for this age')}</small>`:''}${ear(T(name))}</label>`;
 
 /* Stage buttons with a picture */
 const oldStage = stageScreen;
@@ -81,3 +81,11 @@ resultScreen = function () {
   draw();
 };
 translatePage();
+
+/* Each age: picture grows with age, with a number */
+const stagePlain = stageScreen;
+stageScreen = function () {
+  stagePlain();
+  const cards = $$('.stage-card');
+  cards.forEach((b,i) => { b.style.setProperty("--s", .5+.5*i/Math.max(1,cards.length-1)); b.insertAdjacentHTML("afterbegin", `<span class="age">${i+1}</span>`); });
+};
