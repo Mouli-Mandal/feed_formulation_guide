@@ -123,3 +123,5 @@ body { overflow-wrap:anywhere; }
   main#root { padding-bottom:9rem; }
   #bot, #botbox { bottom:4.8rem !important; }
 }
+
+#animals { border:0; background:none; cursor:pointer; display:block; margin:0 0 .6rem; }

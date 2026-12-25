@@ -78,7 +78,7 @@ function botNow() {
       [$('#s3 .bar.low') || !$('#guide progress') ? 'This mix does not meet all needs. Choose more foods.' : 'This is your feed mix. Tap Next to make it.', '#s3']];
     if (botStep >= own.length && $('#guide progress')) return mixing();
     const i = Math.min(botStep, 3);
-    return {text:T(own[i][0]), look:own[i][1], next:() => { botStep = i+1; botShow(true); }};
+    return {text:T(i==0 && $('#animals') ? 'Tap the picture that matches its age.' : own[i][0]), look:own[i][1], next:() => { botStep = i+1; botShow(true); }};
   }
   if (seen('#guide')) return mixing();
   const screens = [['.animal-card','Tap the picture of your animal.'], ['.stage-card','Tap the picture that matches its age.'], ['.ing-grid','Tap the foods you have. Then tap Next.'],
