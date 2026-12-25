@@ -4,45 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Farm Feed Mixer</title>
-  <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="canopy.css">
 </head>
 <body>
-  <main>
-    <header>
-      <h1 data-i18n="Farm Feed Mixer">Farm Feed Mixer</h1>
-      <div id="languages"></div>  <!-- buttons are made from translations.js -->
-    </header>
-
-    <!-- Step 1: animal cards (pictures are set in images.js) -->
-    <section id="home">
-      <h2 data-i18n="Step 1 of 5: Which animal?">Step 1 of 5: Which animal?</h2>
-      <div class="animal-grid">
-      <button class="animal-card" data-animal="Cattle">
-        <div class="img-slot" data-alt="Cattle">Add Cattle image</div>
-        <span class="animal-name">🐄 <span data-i18n="Cattle">Cattle</span></span>
-      </button>
-      <button class="animal-card" data-animal="Mithun">
-        <div class="img-slot" data-alt="Mithun">Add Mithun image</div>
-        <span class="animal-name">🐃 <span data-i18n="Mithun">Mithun</span></span>
-      </button>
-      <button class="animal-card" data-animal="Carp">
-        <div class="img-slot" data-alt="Carp">Add Carp image</div>
-        <span class="animal-name">🐟 <span data-i18n="Carp">Carp</span></span>
-      </button>
-      <button class="animal-card" data-animal="Pig">
-        <div class="img-slot" data-alt="Pig">Add Pig image</div>
-        <span class="animal-name">🐖 <span data-i18n="Pig">Pig</span></span>
-      </button>
-      <button class="animal-card" data-animal="Poultry">
-        <div class="img-slot" data-alt="Poultry">Add Poultry image</div>
-        <span class="animal-name">🐔 <span data-i18n="Poultry">Poultry</span></span>
-      </button>
-      </div>
-    </section>
-
-    <!-- Steps 2 to 5 and the result are drawn here by script.js -->
-    <section id="app" hidden></section>
-  </main>
+  <main id="root"></main>
+  <div hidden><div id="languages"></div><div id="home"></div><section id="app"></section></div>
 
   <!-- Libraries for charts, Excel and PDF (need internet) -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
@@ -53,5 +19,8 @@
   <script src="translations.js"></script>
   <script src="images.js"></script>
   <script src="script.js"></script>
+  <script src="sheet.js"></script>
+  <script src="extras.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>

@@ -69,14 +69,15 @@ function poultry(min, max, maxima) {           // maxima follows the order of na
   const [mz,br,dorb,soy,gn,mu,fm,oil,lime,dcp,met] = maxima, lim = {};
   [mz,br,dorb,soy,gn,mu,fm,oil,lime,dcp,.3,met,.25].forEach((hi,i) =>
     lim[names[i]] = [i==10 ? .3 : i==12 ? .25 : 0, hi]);
+  lim['Groundnut cake'] = lim['Wheat bran'] = [0,0];   // not allowed in the spreadsheet
   return {min, max, lim};
 }
 const pigGrower = {
   min:[18,3300,0,2,.6,.5,1,.25,.56], max:[20,3500,6,8,.9,.8,1.3,.5,1],
   lim:{'Maize':[0,65],'Broken rice':[0,40],'De-oiled rice bran':[0,25],'Wheat bran':[0,15],
-    'Colocasia (tuber)':[0,0],'Raw banana':[0,0],'Soybean meal':[0,30],'Groundnut cake':[0,5],
+    'Colocasia (tuber)':[0,0],'Raw banana':[0,0],'Soybean meal':[0,30],'Groundnut cake':[0,0],
     'Mustard oil cake':[0,5],'Fish meal':[0,5],'Limestone':[0,2],'DCP':[0,2],'Salt':[.4,.4],
-    'L-Lysine':[0,.4],'Vitamin premix':[.25,.25]} };
+    'L-Lysine':[0,0],'Vegetable oil':[0,0],'DL-Methionine':[0,0],'Vitamin premix':[.25,.25]} };
 
 const AN = {
   Cattle:{s:0, st:{'Calf (0–6 months)':calf,'Growing (6–12 months)':grow,'Heifer (1–2 years)':heifer,
@@ -87,16 +88,17 @@ const AN = {
     'Juvenile (3–6 months)':fish(30,35,1.7,.86,8),'Grow-out (6–12 months)':fish(28,32,1.6,.8,8),
     'Broodstock (>1 year)':fish(30,35,1.7,.86,8)}},
   Pig:{s:2, st:{'Piglet (0–2 months)':[20,23,3300,3500,5,0,8,.7,1,.6,.9,1.2,.3],
-    'Grower (2–4 months)':pigGrower,
+    'Grower (25–60 kg)':pigGrower,
     'Finisher (4–6 months)':[18,20,3200,3500,8,0,8,.5,.9,.4,.8,.8,.2],
     'Sow':[16,19,3100,3400,8,0,8,.75,1.1,.6,.9,.7,.2],'Boar':[16,19,3000,3300,8,0,8,.75,1.1,.6,.9,.7,.2]}},
   Poultry:{s:3, st:{
-    'Chick (0–6 weeks)':poultry([20,2700,0,2,1,.45,.9,.38,.62],[22,2950,6,6,1.3,.7,1.3,.65,1.1],[55,25,10,32,8,5,8,3,3,2,.4]),
-    'Grower (6–18 weeks)':poultry([16,2500,0,2,.9,.4,.65,.3,.52],[18,2750,7,6,1.3,.65,1,.55,1],[55,30,20,25,8,5,6,3,3,2,.4]),
-    'Layer (>18 weeks)':poultry([18,2600,0,2,3,.4,.7,.35,.58],[20,2850,6,6,4,.65,1,.55,1],[50,30,15,30,5,5,8,3,10,2,.3]),
+    'Chick (0–8 weeks)':poultry([20,2700,0,2,1,.45,.9,.38,.62],[22,2950,6,6,1.3,.7,1.3,.65,1.1],[55,25,10,32,8,5,8,3,3,2,.4]),
+    'Grower (8–18 weeks)':poultry([16,2500,0,2,.9,.4,.65,.3,.52],[18,2750,7,6,1.3,.65,1,.55,1],[55,30,20,25,8,5,6,3,3,2,.4]),
+    'Layer (19–45 weeks)':poultry([18,2600,0,2,3,.4,.7,.35,.58],[20,2850,6,6,4,.65,1,.55,1],[50,30,15,30,5,5,8,3,10,2,.3]),
     'Layer, late lay (>45 weeks)':poultry([16,2500,0,2,3.5,.35,.65,.3,.52],[18,2750,6.5,6,4.2,.6,.95,.5,.95],[50,30,20,25,5,5,6,3,11,2,.3]),
     'Broiler Starter (0–3 weeks)':poultry([22,3000,0,2.5,1,.45,1.15,.45,.9],[24,3200,5,7,1.3,.75,1.5,.75,1.4],[60,15,0,35,10,5,8,4,2.5,2,.5]),
-    'Broiler Finisher (3–6 weeks)':poultry([19.5,3100,0,2.5,.85,.42,1.05,.39,.72],[21.5,3300,5,7,1.2,.7,1.4,.7,1.3],[60,15,0,35,10,5,8,4,2.5,2,.5])
+    'Broiler Finisher (3–6 weeks)':poultry([19.5,3100,0,2.5,.85,.42,1.05,.39,.72],[21.5,3300,5,7,1.2,.7,1.4,.7,1.3],[60,15,0,35,10,5,8,4,2.5,2,.5]),
+    'Duck Grower (2–7 weeks)':poultry([16,2800,0,2,.6,.3,.65,.3,.6],[19,3100,6,7,1.2,.6,1.2,.6,1.1],[60,30,20,30,0,5,8,3,3,2,.5])
   }}
 };
 
@@ -351,7 +353,7 @@ function resultScreen() {
     <p><b>${rs(per)} ${T('per kg')}.</b> ${T('At example prices: {a} (minimum) to {b} (maximum). Processing and transport are extra.', {a:rs(base), b:rs(base*1.2)})}</p>
     <label>${T('Ready-made feed price ₹/kg')} <input type="number" id="mk" value="${esc(S.market)}"></label><p id="sv"></p>
     <h3>${T('Nutrient check')}</h3>${table(['Nutrient','Required','Achieved','Status'].map(x => T(x)),
-      report.map(r => `<tr class="${r.cls}"><td>${r.name}<td>${r.need}<td>${r.got}<td>${esc(r.status)}`).join(''))}
+      report.map(r => `<tr class="${r.cls}"><td>${r.name}<td>${r.need}<td>${r.got}<td>${r.cls=='ok' ? '✓' : esc(r.status)}`).join(''))}
     <h3>${T('Ingredient mix')}</h3><canvas id="c1"></canvas><h3>${T('Cost of each item (₹)')}</h3><canvas id="c2"></canvas>
     <h3>${T('Nutrients (% of target)')}</h3><canvas id="c3"></canvas><div id="cw"><h3>${T('Cost per kg (₹)')}</h3><canvas id="c4"></canvas></div>
     <p>${T('Check targets with a vet or fisheries officer and try a small batch first.')}</p>
